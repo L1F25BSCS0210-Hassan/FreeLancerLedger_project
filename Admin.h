@@ -1,7 +1,6 @@
 #pragma once
 #include "User.h"
-#include<iostream>
-using namespace std;
+#include <vector>
 
 class Admin : public User
 {
@@ -11,8 +10,8 @@ public:
 
     string getRole() const override;
 
-    void viewFreelancers();
-    void searchFreelancer(int fid);
-    void updateFreelancer(int fid);
-    void deactivateFreelancer(int fid);
+    void viewFreelancers(const vector<User*>& users);
+    User* searchFreelancer(const vector<User*>& users, int fid);
+    bool updateFreelancer(const vector<User*>& users,int fid, string newName);
+    bool deactivateFreelancer(const vector<User*>& users, int fid);
 };
